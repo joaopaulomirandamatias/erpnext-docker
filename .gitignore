@@ -1,1 +1,13 @@
 /setup-dev-docker-compose/frappe-bench
+
+# Local environment files with secrets.
+.env
+*.env
+!.env.example
+
+# Local editor/history artifacts.
+.history/
+
+# Python artifacts.
+__pycache__/
+*.py[cod]

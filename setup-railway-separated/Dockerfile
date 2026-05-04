@@ -39,8 +39,18 @@ RUN mkdir -p /home/frappe/frappe-bench/built_sites \
 COPY ./template/temp_nginx.conf /home/frappe/temp_nginx.conf
 COPY ./template/temp_supervisor.conf /home/frappe/temp_supervisor.conf
 
+# copy custom app
+COPY --chown=frappe:frappe ./apps/mirandas_erp /home/frappe/frappe-bench/apps/mirandas_erp
+RUN /home/frappe/frappe-bench/env/bin/pip install --no-cache-dir -e /home/frappe/frappe-bench/apps/mirandas_erp \
+    && if ! grep -qx "mirandas_erp" /home/frappe/frappe-bench/built_sites/apps.txt; then echo "mirandas_erp" >> /home/frappe/frappe-bench/built_sites/apps.txt; fi \
+    && /home/frappe/frappe-bench/env/bin/python -c "import json, pathlib; p = pathlib.Path('/home/frappe/frappe-bench/built_sites/apps.json'); data = json.loads(p.read_text()); data.setdefault('mirandas_erp', {'version': '0.1.0'}); p.write_text(json.dumps(data, indent=1, sort_keys=True))" \
+    && mkdir -p /home/frappe/frappe-bench/built_sites/assets/mirandas_erp \
+    && cp -r /home/frappe/frappe-bench/apps/mirandas_erp/mirandas_erp/public/* /home/frappe/frappe-bench/built_sites/assets/mirandas_erp/ \
+    && chown -R frappe:frappe /home/frappe/frappe-bench/apps/mirandas_erp /home/frappe/frappe-bench/built_sites
+
 # copy script
 COPY --chown=frappe --chmod=0755 ./script/railway-setup.sh /home/frappe/frappe-bench/railway-setup.sh
+COPY --chown=frappe --chmod=0755 ./script/railway-configure.sh /home/frappe/frappe-bench/railway-configure.sh
 COPY --chown=frappe --chmod=0755 ./script/railway-entrypoint.sh /usr/local/bin/railway-entrypoint.sh
 COPY --chown=frappe --chmod=0755 ./script/railway-cmd.sh /usr/local/bin/railway-cmd.sh
 

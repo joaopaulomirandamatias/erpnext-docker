@@ -1,0 +1,7 @@
+recursive-include mirandas_erp *.css
+recursive-include mirandas_erp *.json
+recursive-include mirandas_erp *.md
+recursive-include mirandas_erp *.png
+recursive-include mirandas_erp *.py
+recursive-include mirandas_erp *.txt
+include README.md

@@ -13,8 +13,11 @@ if [ ! -f "$SITE_CONFIG" ]; then
     /home/frappe/frappe-bench/railway-setup.sh
 fi
 
+echo "-> Applying MirandasERP configuration"
+/home/frappe/frappe-bench/railway-configure.sh
+
 echo "-> Clearing cache"
-su frappe -c "bench execute frappe.cache_manager.clear_global_cache"
+su frappe -c "bench --site \"${RFP_DOMAIN_NAME}\" execute frappe.cache_manager.clear_global_cache"
 
 echo "-> Resolving paths"
 BENCH_PATH=$(su frappe -c "which bench")

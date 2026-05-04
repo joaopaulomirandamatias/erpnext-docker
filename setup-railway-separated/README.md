@@ -1,4 +1,8 @@
-# Deploy and Host ERPNext on Railway
+# Deploy MirandasERP on Railway
+
+This setup deploys ERPNext/Frappe v16 as the base for MirandasERP on Railway.
+
+Use `.env.example` as the variable template for the Railway Variables panel. Do not commit real passwords.
 
 ## What is ERPNext?
 
